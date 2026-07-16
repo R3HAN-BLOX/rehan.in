@@ -1,241 +1,219 @@
-// app/page.tsx
-import Link from "next/link";
+"use client";
+
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { Sun, Moon, Plus } from "lucide-react";
 
 export default function Home() {
-  const projects = [
-    {
-      title: "FinTrack Dashboard",
-      tags: ["Next.js", "PostgreSQL", "WebSocket"],
-      year: "2025",
-      type: "FULL-STACK SAAS",
-      description: "Dark dashboard interface with financial charts and data grids.",
-    },
-    {
-      title: "Orbit AI Copilot",
-      tags: ["Python", "FastAPI", "OpenAI"],
-      year: "2025",
-      type: "AI / LLM INTEGRATION",
-      description: "Intelligent developer copilot powered by large language models.",
-    },
-    {
-      title: "StoreBuild Platform",
-      tags: ["React", "Node.js", "Stripe"],
-      year: "2024",
-      type: "E-COMMERCE",
-      description: "High-performance e-commerce product grid and builder interface.",
-    },
-    {
-      title: "DevDocs Generator",
-      tags: ["TypeScript", "Node.js", "AST"],
-      year: "2024",
-      type: "DEVELOPER TOOL",
-      description: "Automated documentation generator utilizing abstract syntax trees.",
-    },
-  ];
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
-  const skills = [
-    { name: "React", type: "Frontend", level: "97%" },
-    { name: "Next.js", type: "Framework", level: "95%" },
-    { name: "TypeScript", type: "Language", level: "93%" },
-    { name: "Node.js", type: "Backend", level: "90%" },
-    { name: "Python", type: "Language", level: "85%" },
-    { name: "PostgreSQL", type: "Database", level: "88%" },
-    { name: "TailwindCSS", type: "Styling", level: "98%" },
-    { name: "Docker", type: "DevOps", level: "80%" },
-    { name: "Git", type: "Version Control", level: "95%" },
-    { name: "Figma", type: "Design", level: "78%" },
-    { name: "AWS", type: "Cloud", level: "75%" },
-    { name: "GraphQL", type: "API", level: "82%" },
-  ];
+  // Prevent hydration mismatch between server and client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
-    <div className="min-h-screen font-[family-name:var(--font-geist-sans)] selection:bg-blue-500/30">
-      {/* Navigation */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#030712]/80 backdrop-blur-md border-b border-gray-800/50">
-        <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="#" className="font-mono text-lg font-bold tracking-tight text-blue-400">
-            &lt;/&gt; Rehan.dev
-          </Link>
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-gray-400">
-            <Link href="#projects" className="hover:text-white transition-colors">PROJECTS</Link>
-            <Link href="#skills" className="hover:text-white transition-colors">SKILLS</Link>
-            <Link href="#about" className="hover:text-white transition-colors">ABOUT</Link>
-            <Link href="#contact" className="hover:text-white transition-colors">CONTACT</Link>
-          </nav>
-          <Link href="#contact" className="px-5 py-2 text-sm font-semibold rounded-full bg-blue-600 hover:bg-blue-500 text-white transition-all duration-200 shadow-lg shadow-blue-600/20">
-            HIRE ME
-          </Link>
+    <div className="min-h-screen font-[family-name:var(--font-geist-sans)]">
+      {/* HEADER / NAVIGATION */}
+      <nav className="sticky top-0 z-50 flex items-center justify-between p-4 bg-white/30 dark:bg-slate-950/30 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50">
+        <div className="font-bold text-xl text-slate-900 dark:text-white">&lt;/&gt; Rehan.dev</div>
+        
+        <div className="flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#projects" className="hover:text-slate-900 dark:hover:text-white transition-colors">PROJECTS</a>
+          <a href="#skills" className="hover:text-slate-900 dark:hover:text-white transition-colors">SKILLS</a>
+          <a href="#about" className="hover:text-slate-900 dark:hover:text-white transition-colors">ABOUT</a>
+          <a href="#contact" className="hover:text-slate-900 dark:hover:text-white transition-colors">CONTACT</a>
+        </div>
+
+        {/* CONTROLS: Glassmorphic Add Project Button & Theme Switcher */}
+        <div className="flex items-center gap-3">
+          {/* Glassmorphic Add Project Button */}
+          <button
+            onClick={() => console.log("Create new project template triggered")}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium tracking-wide
+                       transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]
+                       bg-white/40 dark:bg-white/5 backdrop-blur-xl 
+                       border border-slate-300/40 dark:border-white/10
+                       shadow-[0_4px_20px_0_rgba(0,0,0,0.05)]
+                       text-slate-800 dark:text-slate-200
+                       hover:bg-white/60 dark:hover:bg-white/10"
+          >
+            <Plus className="w-4 h-4 text-slate-700 dark:text-slate-300" />
+            <span>Add Project</span>
+          </button>
+
+          {/* Light/Dark Toggle */}
+          {mounted && (
+            <button
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="p-2 rounded-xl transition-all duration-300 
+                         bg-white/40 dark:bg-white/5 backdrop-blur-md 
+                         border border-slate-300/40 dark:border-white/10
+                         hover:bg-white/60 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 shadow-sm"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-yellow-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-slate-700" />
+              )}
+            </button>
+          )}
+        </div>
+      </nav>
+
+      {/* HERO SECTION */}
+      <header className="max-w-4xl mx-auto px-6 py-20 text-center md:text-left">
+        <span className="text-xs font-semibold tracking-widest text-blue-600 dark:text-blue-400 uppercase">Full-Stack Developer</span>
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-2 mb-6">
+          ANSARI.DEV
+        </h1>
+        <p className="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+          I build fast, scalable web applications — from pixel-perfect interfaces to robust backend systems.
+        </p>
+        <div className="mt-8 flex items-center justify-center md:justify-start gap-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="text-xs font-medium uppercase tracking-wider text-slate-500">Status: Open to Opportunities</span>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <main className="max-w-6xl mx-auto px-6 pt-40 pb-24">
-        <section className="relative min-h-[60vh] flex flex-col justify-center">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full -z-10" />
-          <span className="font-mono text-xs tracking-[0.2em] text-blue-400 uppercase mb-4">FULL-STACK DEVELOPER</span>
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white mb-6 uppercase">
-            Ansari<span className="text-blue-500">.dev</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-400 max-w-2xl font-light leading-relaxed mb-8">
-            I build fast, scalable web applications — from pixel-perfect interfaces to robust backend systems.
-          </p>
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-            </span>
-            <span className="text-xs font-mono tracking-wider uppercase text-gray-400">STATUS: OPEN TO OPPORTUNITIES</span>
-          </div>
-        </section>
-
-        <hr className="border-gray-800 my-20" />
-
-        {/* Projects Section */}
-        <section id="projects" className="scroll-mt-28">
-          <span className="font-mono text-xs tracking-wider text-gray-500 uppercase block mb-2">(SELECTED WORK)</span>
-          <h2 className="text-4xl font-bold tracking-tight mb-12">Projects That Ship.</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.map((project, idx) => (
-              <div key={idx} className="group relative bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-blue-500/40 transition-all duration-300 flex flex-col justify-between min-h-[260px]">
-                <div>
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="text-xs font-mono tracking-wider text-blue-400">{project.type}</span>
-                    <span className="text-xs font-mono text-gray-500">{project.year}</span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mb-2">{project.title}</h3>
-                  <p className="text-sm text-gray-400 font-light mb-6">{project.description}</p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tIdx) => (
-                    <span key={tIdx} className="text-xs font-mono px-3 py-1 bg-gray-800 text-gray-300 rounded-md">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <hr className="border-gray-800 my-20" />
-
-        {/* Skills Section */}
-        <section id="skills" className="scroll-mt-28">
-          <span className="font-mono text-xs tracking-wider text-gray-500 uppercase block mb-2">(TECHNICAL EXPERTISE)</span>
-          <h2 className="text-4xl font-bold tracking-tight mb-12">Skills & Technologies</h2>
-          
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {skills.map((skill, idx) => (
-              <div key={idx} className="bg-gray-900/30 border border-gray-800/60 rounded-xl p-4 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-mono text-gray-500 block mb-1">{skill.type}</span>
-                  <span className="font-bold text-white block">{skill.name}</span>
-                </div>
-                <div className="text-right mt-4 font-mono text-sm text-blue-400">{skill.level}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 p-6 bg-gray-900/20 border border-gray-800/40 rounded-xl">
-            <span className="text-xs font-mono text-gray-500 block mb-3">ALSO COMFORTABLE WITH</span>
-            <p className="text-sm font-mono text-gray-400 leading-relaxed">
-              Redis · MongoDB · Prisma · tRPC · Zustand · Framer Motion · Jest · Cypress · Nginx · Vercel · Railway · Supabase
-            </p>
-          </div>
-        </section>
-
-        <hr className="border-gray-800 my-20" />
-
-        {/* About Section */}
-        <section id="about" className="scroll-mt-28">
-          <span className="font-mono text-xs tracking-wider text-gray-500 uppercase block mb-2">(ABOUT ME)</span>
-          <h2 className="text-4xl font-bold tracking-tight mb-8">Building the Web, Properly.</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-            <div className="md:col-span-2 space-y-6 text-gray-300 font-light leading-relaxed">
-              <p>
-                I&apos;m Rehan Ansari — a full-stack developer who believes that great software is built at the intersection of clean engineering and thoughtful design. I don&apos;t just write code; I craft experiences that users remember.
-              </p>
-              <p>
-                With 4+ years shipping production applications, I&apos;ve worked across the entire stack — from database schema design and REST/GraphQL APIs, to pixel-perfect React interfaces and CI/CD pipelines. My default stack is Next.js + TypeScript + PostgreSQL.
-              </p>
-              <blockquote className="border-l-2 border-blue-500 pl-4 my-6 font-mono text-sm text-gray-400 italic">
-                &ldquo;I write code like I&apos;m the one who has to maintain it at 2am six months from now. Clean, typed, documented.&rdquo;
-              </blockquote>
+      {/* PROJECTS SECTION */}
+      <section id="projects" className="max-w-6xl mx-auto px-6 py-16 border-t border-slate-200/60 dark:border-slate-800/60">
+        <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">(Selected Work)</span>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-10">Projects That Ship.</h2>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Project 1 */}
+          <div className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white/50 dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div className="flex justify-between items-start text-xs text-slate-400 mb-4">
+              <span>FULL-STACK SAAS</span>
+              <span>2025</span>
             </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-gray-900/40 border border-gray-800 rounded-xl text-center">
-                <span className="block text-3xl font-bold text-white">4+</span>
-                <span className="text-xs font-mono text-gray-500">YEARS EXP</span>
-              </div>
-              <div className="p-4 bg-gray-900/40 border border-gray-800 rounded-xl text-center">
-                <span className="block text-3xl font-bold text-white">20+</span>
-                <span className="text-xs font-mono text-gray-500">PROJECTS</span>
-              </div>
-              <div className="p-4 bg-gray-900/40 border border-gray-800 rounded-xl text-center">
-                <span className="block text-3xl font-bold text-white">15+</span>
-                <span className="text-xs font-mono text-gray-500">REPOS</span>
-              </div>
-              <div className="p-4 bg-gray-900/40 border border-gray-800 rounded-xl text-center">
-                <span className="block text-3xl font-bold text-white">100%</span>
-                <span className="text-xs font-mono text-gray-500">SATISFACTION</span>
-              </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-500 transition-colors">FinTrack Dashboard</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">Dark dashboard interface with financial charts and data grids.</p>
+            <div className="flex flex-wrap gap-2">
+              {["Next.js", "PostgreSQL", "WebSocket"].map((tech) => (
+                <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">{tech}</span>
+              ))}
             </div>
           </div>
-        </section>
 
-        <hr className="border-gray-800 my-20" />
-
-        {/* Contact Section */}
-        <section id="contact" className="scroll-mt-28">
-          <span className="font-mono text-xs tracking-wider text-gray-500 uppercase block mb-2">(HIRE ME)</span>
-          <h2 className="text-4xl font-bold tracking-tight mb-4">Let&apos;s build something great.</h2>
-          <p className="text-gray-400 font-light mb-10 max-w-xl">
-            I&apos;m currently available for freelance projects, contract work, and full-time positions. If you have an idea that needs building or a team that needs a developer — let&apos;s talk.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <form className="space-y-4">
-              <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2 uppercase">Your Name *</label>
-                <input type="text" required className="w-full bg-gray-900/60 border border-gray-800 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 transition-colors" placeholder="John Doe" />
-              </div>
-              <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2 uppercase">Email Address *</label>
-                <input type="email" required className="w-full bg-gray-900/60 border border-gray-800 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 transition-colors" placeholder="john@example.com" />
-              </div>
-              <div>
-                <label className="block text-xs font-mono text-gray-400 mb-2 uppercase">Message *</label>
-                <textarea required rows={4} className="w-full bg-gray-900/60 border border-gray-800 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-blue-500/60 transition-colors resize-none" placeholder="Tell me about your project..." />
-              </div>
-              <button type="submit" className="w-full py-3 font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition-all duration-200">
-                SEND MESSAGE
-              </button>
-            </form>
-
-            <div className="flex flex-col justify-between space-y-8 md:space-y-0">
-              <div className="space-y-4 font-mono text-sm">
-                <div>
-                  <span className="text-xs text-gray-500 block uppercase mb-1">Email directly</span>
-                  <a href="mailto:rehan@rehanansari.dev" className="text-blue-400 hover:underline">rehan@rehanansari.dev</a>
-                </div>
-                <div>
-                  <span className="text-xs text-gray-500 block uppercase mb-1">GitHub</span>
-                  <a href="https://github.com/rehanansari" target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white transition-colors">github.com/rehanansari</a>
-                </div>
-                <div>
-                  <span className="text-xs text-gray-500 block uppercase mb-1">LinkedIn</span>
-                  <a href="https://linkedin.com/in/rehanansari" target="_blank" rel="noreferrer" className="text-gray-300 hover:text-white transition-colors">linkedin.com/in/rehanansari</a>
-                </div>
-              </div>
-              
-              <div className="text-xs font-mono text-gray-600">
-                &copy; {new Date().getFullYear()} Rehan Ansari. All rights reserved.
-              </div>
+          {/* Project 2 */}
+          <div className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white/50 dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div className="flex justify-between items-start text-xs text-slate-400 mb-4">
+              <span>AI / LLM INTEGRATION</span>
+              <span>2025</span>
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-500 transition-colors">Orbit AI Copilot</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">Intelligent developer copilot powered by large language models.</p>
+            <div className="flex flex-wrap gap-2">
+              {["Python", "FastAPI", "OpenAI"].map((tech) => (
+                <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">{tech}</span>
+              ))}
             </div>
           </div>
-        </section>
-      </main>
+
+          {/* Project 3 */}
+          <div className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white/50 dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div className="flex justify-between items-start text-xs text-slate-400 mb-4">
+              <span>E-COMMERCE</span>
+              <span>2024</span>
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-500 transition-colors">StoreBuild Platform</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">High-performance e-commerce product grid and builder interface.</p>
+            <div className="flex flex-wrap gap-2">
+              {["React", "Node.js", "Stripe"].map((tech) => (
+                <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Project 4 */}
+          <div className="group border border-slate-200 dark:border-slate-800 rounded-2xl p-6 bg-white/50 dark:bg-slate-900/50 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+            <div className="flex justify-between items-start text-xs text-slate-400 mb-4">
+              <span>DEVELOPER TOOL</span>
+              <span>2024</span>
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-blue-500 transition-colors">DevDocs Generator</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">Automated documentation generator utilizing abstract syntax trees.</p>
+            <div className="flex flex-wrap gap-2">
+              {["TypeScript", "Node.js", "AST"].map((tech) => (
+                <span key={tech} className="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SKILLS SECTION */}
+      <section id="skills" className="max-w-6xl mx-auto px-6 py-16 border-t border-slate-200/60 dark:border-slate-800/60">
+        <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">(Technical Expertise)</span>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-8">Skills & Technologies</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {[
+            { name: "React", level: "97%" },
+            { name: "Next.js", level: "95%" },
+            { name: "TypeScript", level: "93%" },
+            { name: "TailwindCSS", level: "98%" },
+            { name: "Node.js", level: "90%" },
+            { name: "Python", level: "85%" },
+            { name: "PostgreSQL", level: "88%" },
+            { name: "Docker", level: "80%" }
+          ].map((skill) => (
+            <div key={skill.name} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30">
+              <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">{skill.name}</div>
+              <div className="text-xs text-slate-400 mt-1">{skill.level} proficiency</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section id="about" className="max-w-4xl mx-auto px-6 py-16 border-t border-slate-200/60 dark:border-slate-800/60">
+        <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">(About Me)</span>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-6">Building the Web, Properly.</h2>
+        <div className="space-y-6 text-slate-600 dark:text-slate-400 leading-relaxed text-base">
+          <p>I'm Rehan Ansari — a full-stack developer who believes that great software is built at the intersection of clean engineering and thoughtful design. I don't just write code; I craft experiences that users remember.</p>
+          <p>With 4+ years shipping production applications, I've worked across the entire stack — from database schema design and REST/GraphQL APIs, to pixel-perfect React interfaces and CI/CD pipelines. My default stack is Next.js + TypeScript + PostgreSQL.</p>
+          <blockquote className="border-l-2 border-blue-500 pl-4 italic my-6 text-slate-800 dark:text-slate-200">
+            “I write code like I'm the one who has to maintain it at 2am six months from now. Clean, typed, documented.”
+          </blockquote>
+        </div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section id="contact" className="max-w-4xl mx-auto px-6 py-16 border-t border-slate-200/60 dark:border-slate-800/60">
+        <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">(Hire Me)</span>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-1 mb-6">Let's build something great.</h2>
+        <p className="text-slate-600 dark:text-slate-400 mb-8">I'm currently available for freelance projects, contract work, and full-time positions.</p>
+        
+        <form className="space-y-4 max-w-xl" onSubmit={(e) => e.preventDefault()}>
+          <div>
+            <label className="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-2">Your Name</label>
+            <input type="text" placeholder="John Doe" className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-2">Email Address</label>
+            <input type="email" placeholder="john@example.com" className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-2">Message</label>
+            <textarea placeholder="Tell me about your project..." rows={4} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+          <button type="submit" className="px-6 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">SEND MESSAGE</button>
+        </form>
+      </section>
+      
+      {/* FOOTER */}
+      <footer className="max-w-6xl mx-auto px-6 py-8 border-t border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+        <div>© 2026 Rehan Ansari. All rights reserved.</div>
+        <div className="flex gap-4">
+          <a href="mailto:rehan@rehanansari.dev" className="hover:text-slate-600 dark:hover:text-white">EMAIL</a>
+          <a href="https://github.com/rehanansari" className="hover:text-slate-600 dark:hover:text-white">GITHUB</a>
+          <a href="https://linkedin.com/in/rehanansari" className="hover:text-slate-600 dark:hover:text-white">LINKEDIN</a>
+        </div>
+      </footer>
     </div>
   );
 }
